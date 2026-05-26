@@ -300,6 +300,11 @@
                 <h3 class="form-section-title">1. Dados Legais e de Identificação</h3>
                 <div class="form-grid">
                     <div class="form-group full-width">
+                        <label for="atendente">Nome do Atendente (Quem está solicitando) <span class="required-asterisk">*</span></label>
+                        <input type="text" id="atendente" name="atendente" placeholder="Seu nome completo" required>
+                    </div>
+
+                    <div class="form-group full-width">
                         <label for="activeCliente">ACTIVE do Cliente (ID / Referência) <span class="required-asterisk">*</span></label>
                         <input type="text" id="activeCliente" name="activeCliente" placeholder="Ex: ID123456" required>
                     </div>
@@ -417,7 +422,7 @@
                 </svg>
             </div>
             <h2 style="font-size: 1.8rem; font-weight: 700; color: var(--text-main); margin-bottom: 1rem; letter-spacing: -0.02em;">Dados Enviados com Sucesso!</h2>
-            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 520px; margin: 0 auto 2.5rem;">As informações do briefing foram registradas na nossa base com total segurança. A equipe e os agentes de IA já estão autorizados a iniciar o processo de geração do novo site.</p>
+            <p id="successMessageText" style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 520px; margin: 0 auto 2.5rem;">As informações do briefing foram registradas na nossa base com total segurança. A equipe e os agentes de IA já estão autorizados a iniciar o processo de geração do novo site.</p>
             <button type="button" class="primary-btn" style="margin: 0 auto; display: inline-flex;" onclick="resetFormAndShowAgain()">
                 Enviar novos dados para a criação de novo site
             </button>
@@ -560,6 +565,10 @@
                 document.getElementById('campoDominioExistente').style.display = 'none';
                 document.getElementById('campoNovoDominio').style.display = 'none';
                 document.getElementById('resultadoDominio').innerText = '';
+                
+                // Atualiza mensagem de sucesso dinamicamente com o nome do Atendente
+                const atendenteNome = document.getElementById('atendente').value.trim();
+                document.getElementById('successMessageText').innerHTML = `As informações do briefing foram registradas com total segurança por <strong>${atendenteNome}</strong>. A equipe e os agentes de IA já estão autorizados a iniciar o processo de geração do novo site.`;
                 
                 // Exibe tela de sucesso e oculta o formulário original
                 document.querySelector('.header').style.display = 'none';

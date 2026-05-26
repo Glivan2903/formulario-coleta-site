@@ -33,6 +33,7 @@ function doPost(e) {
     if (sheet.getLastRow() === 0) {
       const cabecalhos = [
         "Data/Hora do Envio", 
+        "Atendente", 
         "ACTIVE do Cliente", 
         "Nome da Empresa", 
         "CNPJ / CPF", 
@@ -51,8 +52,8 @@ function doPost(e) {
       ];
       sheet.appendRow(cabecalhos);
       
-      // Congela a primeira linha e coloca em negrito
-      sheet.getRange("A1:P1").setFontWeight("bold").setBackground("#f3f4f6");
+      // Congela a primeira linha e coloca em negrito (A1:Q1 já que agora são 17 colunas)
+      sheet.getRange("A1:Q1").setFontWeight("bold").setBackground("#f3f4f6");
       sheet.setFrozenRows(1);
     }
     
@@ -62,6 +63,7 @@ function doPost(e) {
     // Adiciona a nova linha de resposta com a data atual
     const novaLinha = [
       new Date(), // Insere a data e hora automaticamente
+      data.atendente || "", // Nome do atendente que fez a solicitação
       data.activeCliente || "",
       data.nomeEmpresa || "",
       data.cnpj || "",
