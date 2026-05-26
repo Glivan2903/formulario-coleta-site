@@ -408,6 +408,20 @@
                 Enviar
             </button>
         </div>
+
+        <!-- TELA DE SUCESSO -->
+        <div id="successScreen" style="display: none; padding: 5rem 3rem; text-align: center;">
+            <div style="width: 80px; height: 80px; background: rgba(49, 162, 76, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2 style="font-size: 1.8rem; font-weight: 700; color: var(--text-main); margin-bottom: 1rem; letter-spacing: -0.02em;">Dados Enviados com Sucesso!</h2>
+            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 520px; margin: 0 auto 2.5rem;">As informações do briefing foram registradas na nossa base com total segurança. A equipe e os agentes de IA já estão autorizados a iniciar o processo de geração do novo site.</p>
+            <button type="button" class="primary-btn" style="margin: 0 auto; display: inline-flex;" onclick="resetFormAndShowAgain()">
+                Enviar novos dados para a criação de novo site
+            </button>
+        </div>
     </div>
 
     <script>
@@ -542,13 +556,16 @@
                 
                 // Com mode: 'no-cors', o Google retorna uma resposta opaca (não podemos ler o JSON).
                 // Mas se não caiu no catch, a requisição foi feita com sucesso.
-                statusMsg.innerText = '✔ Dados enviados com sucesso!';
-                statusMsg.style.color = 'var(--success)';
-                statusMsg.classList.add('show');
                 form.reset();
                 document.getElementById('campoDominioExistente').style.display = 'none';
                 document.getElementById('campoNovoDominio').style.display = 'none';
                 document.getElementById('resultadoDominio').innerText = '';
+                
+                // Exibe tela de sucesso e oculta o formulário original
+                document.querySelector('.header').style.display = 'none';
+                document.querySelector('.form-body').style.display = 'none';
+                document.querySelector('.form-footer').style.display = 'none';
+                document.getElementById('successScreen').style.display = 'block';
             } catch (error) {
                 console.error('Erro ao enviar:', error);
                 statusMsg.innerText = '❌ Erro ao enviar os dados.';
@@ -564,6 +581,19 @@
                 Enviar
                 `;
             }
+        }
+
+        function resetFormAndShowAgain() {
+            // Oculta tela de sucesso e exibe o formulário original
+            document.getElementById('successScreen').style.display = 'none';
+            document.querySelector('.header').style.display = 'block';
+            document.querySelector('.form-body').style.display = 'block';
+            document.querySelector('.form-footer').style.display = 'flex';
+            
+            // Limpa status
+            const statusMsg = document.getElementById('statusMsg');
+            statusMsg.innerText = '';
+            statusMsg.classList.remove('show');
         }
     </script>
 </body>
