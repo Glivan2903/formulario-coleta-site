@@ -32,8 +32,10 @@ function doPost(e) {
     // Se a planilha estiver totalmente vazia, cria o cabeçalho automaticamente
     if (sheet.getLastRow() === 0) {
       const cabecalhos = [
+        "Status", 
+        "Responsável", 
+        "Link", 
         "Data/Hora do Envio", 
-        "Atendente", 
         "ACTIVE do Cliente", 
         "Nome da Empresa", 
         "CNPJ / CPF", 
@@ -48,12 +50,13 @@ function doPost(e) {
         "Possui Domínio?", 
         "Domínio Atual", 
         "Domínio Desejado", 
-        "Status da Verificação"
+        "Status da Verificação",
+        "Atendente"
       ];
       sheet.appendRow(cabecalhos);
       
-      // Congela a primeira linha e coloca em negrito (A1:Q1 já que agora são 17 colunas)
-      sheet.getRange("A1:Q1").setFontWeight("bold").setBackground("#f3f4f6");
+      // Congela a primeira linha e coloca em negrito (A1:T1 já que agora são 20 colunas)
+      sheet.getRange("A1:T1").setFontWeight("bold").setBackground("#f3f4f6");
       sheet.setFrozenRows(1);
     }
     
@@ -62,8 +65,10 @@ function doPost(e) {
     
     // Adiciona a nova linha de resposta com a data atual
     const novaLinha = [
-      new Date(), // Insere a data e hora automaticamente
-      data.atendente || "", // Nome do atendente que fez a solicitação
+      "Pendente", // Status
+      "", // Responsável
+      "", // Link
+      new Date(), // Data/Hora do Envio
       data.activeCliente || "",
       data.nomeEmpresa || "",
       data.cnpj || "",
@@ -78,7 +83,8 @@ function doPost(e) {
       data.possuiDominio || "",
       data.dominioAtual || "",
       data.dominioDesejado || "",
-      data.statusVerificacao || ""
+      data.statusVerificacao || "",
+      data.atendente || "" // Atendente na última coluna
     ];
     
     sheet.appendRow(novaLinha);

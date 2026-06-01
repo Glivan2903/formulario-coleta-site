@@ -561,13 +561,14 @@
                 
                 // Com mode: 'no-cors', o Google retorna uma resposta opaca (não podemos ler o JSON).
                 // Mas se não caiu no catch, a requisição foi feita com sucesso.
+                // Captura o nome do atendente ANTES de limpar o formulário
+                const atendenteNome = document.getElementById('atendente').value.trim();
+
                 form.reset();
                 document.getElementById('campoDominioExistente').style.display = 'none';
                 document.getElementById('campoNovoDominio').style.display = 'none';
                 document.getElementById('resultadoDominio').innerText = '';
                 
-                // Atualiza mensagem de sucesso dinamicamente com o nome do Atendente
-                const atendenteNome = document.getElementById('atendente').value.trim();
                 document.getElementById('successMessageText').innerHTML = `As informações do briefing foram registradas com total segurança por <strong>${atendenteNome}</strong>. A equipe e os agentes de IA já estão autorizados a iniciar o processo de geração do novo site.`;
                 
                 // Exibe tela de sucesso e oculta o formulário original
